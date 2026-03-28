@@ -1,0 +1,15 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode (compiled files that don't need to be tracked)
+__pycache__/
+*.pyc
+
+# macOS system files
+.DS_Store
+
+# (Optional) If you ever start saving your weights to a file
+*.npy
+*.pth

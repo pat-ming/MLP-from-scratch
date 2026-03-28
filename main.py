@@ -123,68 +123,68 @@ Y_train = np.arange(1001).reshape(-1, 1).astype(float)
 epochs = 100
 
 # finding optimal learning rate
-# def trainLoop(learnrate):
-#     layers = [
-#         LinearLayer(1, 10),
-#         ReLU(),
-#         LinearLayer(10, 1)
-#     ]
+def trainLoop(learnrate):
+    layers = [
+        LinearLayer(1, 10),
+        ReLU(),
+        LinearLayer(10, 1)
+    ]
 
-#     model = MLP(layers)
-#     crit = MSELoss()
+    model = MLP(layers)
+    crit = MSELoss()
 
-#     for epoch in range(epochs):
-#         total_loss = 0
+    for epoch in range(epochs):
+        total_loss = 0
 
-#         for i in range(len(X_train)):
-#             # define the data element used
-#             x = X_train[i:i+1]
-#             y = Y_train[i:i+1]
+        for i in range(len(X_train)):
+            # define the data element used
+            x = X_train[i:i+1]
+            y = Y_train[i:i+1]
 
-#             # forward pass
-#             prediction = model.forward(x)
-#             loss = crit.forward(prediction, y)
-#             total_loss += loss
+            # forward pass
+            prediction = model.forward(x)
+            loss = crit.forward(prediction, y)
+            total_loss += loss
 
-#             # backward pass (find gradients)
-#             dA = crit.backward()
-#             model.backward(dA)
+            # backward pass (find gradients)
+            dA = crit.backward()
+            model.backward(dA)
 
-#             model.update(lr = learnrate)
+            model.update(lr = learnrate)
 
-#     test_val = np.array([[8008]])
-#     pred_val = model.forward(test_val)
-#     difference = test_val-pred_val[0, 0]
-#     print(f"Testing {test_val[0,0]}, Predicted: {pred_val[0,0]}, difference is {difference}")
-#     return np.abs(difference)
+    test_val = np.array([[8008]])
+    pred_val = model.forward(test_val)
+    difference = test_val-pred_val[0, 0]
+    print(f"Testing {test_val[0,0]}, Predicted: {pred_val[0,0]}, difference is {difference}")
+    return np.abs(difference)
 
-# # for i in range(10):
-# #     lr = 1/(10**(i+5))
-# #     print(f"#{i+1}: Training with lr = {lr}")
-# #     trainLoop(lr)
-# #     print("---------------------------------")
+for i in range(10):
+    lr = 1/(10**(i+5))
+    print(f"#{i+1}: Training with lr = {lr}")
+    trainLoop(lr)
+    print("---------------------------------")
 
 # # looks like lr around 1e-07 is the best! But let's get even more precise.
 
-# lrs = np.logspace(-6, -9, num=20)
+lrs = np.logspace(-6, -9, num=20)
 
-# losses = {}
+losses = {}
 
-# for i in range(len(lrs)):
-#     print(f"#{i+1}: Training with lr = {lrs[i]}")
-#     loss = trainLoop(lrs[i])
-#     print("---------------------------------")
-#     losses.update({lrs[i]: loss})
+for i in range(len(lrs)):
+    print(f"#{i+1}: Training with lr = {lrs[i]}")
+    loss = trainLoop(lrs[i])
+    print("---------------------------------")
+    losses.update({lrs[i]: loss})
 
 # # 1. Find the best learning rate (the key)
-# best_lr = min(losses, key=losses.get)
+best_lr = min(losses, key=losses.get)
 
 # # 2. Get the actual loss value for that lr
-# min_loss = losses[best_lr]
+min_loss = losses[best_lr]
 
-# print(f"--- Search Complete ---")
-# print(f"Best Learning Rate: {best_lr:.2e}")
-# print(f"Minimum Difference Achieved: {min_loss[0, 0]:.8f}")
+print(f"--- Search Complete ---")
+print(f"Best Learning Rate: {best_lr:.2e}")
+print(f"Minimum Difference Achieved: {min_loss[0, 0]:.8f}")
 
 # best value is a learning rate of 4.28e-09.
 
@@ -218,9 +218,9 @@ for epoch in range(epochs):
 
         model.update(lr = 4.28e-09)
 
-    # if (epoch + 1) % 20 == 0:
-    #     avg_loss = total_loss / len(X_train)
-    #     print(f"Epoch #{epoch + 1} | Average Loss: {avg_loss.item():.8f}")
+    if (epoch + 1) % 20 == 0:
+        avg_loss = total_loss / len(X_train)
+        print(f"Epoch #{epoch + 1} | Average Loss: {avg_loss.item():.8f}")
 
     avg_loss = total_loss / len(X_train)
     print(f"Epoch #{epoch + 1} | Average Loss: {avg_loss.item():.8f}")
@@ -239,3 +239,5 @@ for i in range(1000, 10001):
 
 avg_test_error = sum(losses) / len(losses)
 print(f"\nAverage Test Error: {avg_test_error:.4f}")
+
+# on average, the identity function is off by 0.0123 on data not in the training dataset! Good proof of concept.
